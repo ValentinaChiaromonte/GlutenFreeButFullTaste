@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 
   <!-- Libreria ufficiale Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -89,15 +89,14 @@
 
       <!-- VISTA 1: IL MIO RICETTARIO -->
       <section id="view-recipes" class="tab-content active">
-        <h3 class="page-title" style="margin: 0 0 14px 0;">Ricette</h3>
 
         <div class="controls-container">
           <div class="filter-toggle">
+            <span>In base alla mia dispensa</span>
             <label class="switch">
               <input type="checkbox" id="toggle-doable" onchange="renderRecipes()">
               <span class="slider"></span>
             </label>
-            <span>In base alla mia dispensa</span>
           </div>
 
           <div style="margin-bottom: 10px;">
@@ -106,29 +105,29 @@
 
           <div style="display: flex; gap: 8px; margin-bottom: 10px;">
             <select id="filter-origin" onchange="renderRecipes()" style="flex: 1;">
-              <option value="all">Tutte (Mie + Salvate)</option>
+              <option value="all">Di...</option>
               <option value="mine">Solo create da me</option>
               <option value="saved">Solo salvate dalla community</option>
             </select>
 
             <select id="filter-sort" onchange="renderRecipes()" style="flex: 1;">
+              <option value="newest">Ordina per</option>
               <option value="newest">Più recenti</option>
-              <option value="rating">Voto migliore ★</option>
-              <option value="alpha">Ordine A - Z</option>
+              <option value="rating">Voto migliore</option>
+              <option value="alpha">Ordine A-Z</option>
             </select>
           </div>
 
           <div style="display: flex; gap: 8px;">
             <select id="filter-macro" onchange="updateFilterSubcatOptions('filter'); renderRecipes()" style="flex: 1;">
-              <option value="tutti">Tutte le categorie</option>
+              <option value="tutti">Categorie</option>
               <option value="dolci">Dolci</option>
               <option value="salati">Salati</option>
-              <option value="impasti">Impasti</option>
             </select>
 
             <div id="filter-subcat-container" style="display: none; flex: 1;">
               <select id="filter-subcat" onchange="renderRecipes()">
-                <option value="tutti">Tutte le sottocategorie</option>
+                <option value="tutti">Sottocategorie</option>
               </select>
             </div>
           </div>
@@ -139,15 +138,14 @@
 
       <!-- VISTA 2: ESPLORA COMMUNITY -->
       <section id="view-explore" class="tab-content">
-        <h3 class="page-title">Esplora Community</h3>
 
         <div class="controls-container">
           <div class="filter-toggle">
+            <span>In base alla mia dispensa</span>
             <label class="switch">
               <input type="checkbox" id="explore-toggle-doable" onchange="renderExploreRecipes()">
               <span class="slider"></span>
             </label>
-            <span>Solo ricette fattibili ora</span>
           </div>
 
           <div style="margin-bottom: 10px;">
@@ -156,29 +154,29 @@
 
           <div style="display: flex; gap: 8px; margin-bottom: 10px;">
             <select id="explore-scope" onchange="renderExploreRecipes()" style="flex: 1;">
-              <option value="all">Amici + Pubbliche</option>
+              <option value="all">Di...</option>
               <option value="friends">Solo Amici</option>
               <option value="public">Solo Pubbliche</option>
             </select>
 
             <select id="explore-sort" onchange="renderExploreRecipes()" style="flex: 1;">
+              <option value="newest">Ordina per</option>
               <option value="newest">Più recenti</option>
-              <option value="rating">Voto migliore ★</option>
-              <option value="alpha">Ordine A - Z</option>
+              <option value="rating">Voto migliore</option>
+              <option value="alpha">Ordine A-Z</option>
             </select>
           </div>
 
           <div style="display: flex; gap: 8px;">
             <select id="explore-macro" onchange="updateFilterSubcatOptions('explore'); renderExploreRecipes()" style="flex: 1;">
-              <option value="tutti">Tutte le categorie</option>
+              <option value="tutti">Categorie</option>
               <option value="dolci">Dolci</option>
               <option value="salati">Salati</option>
-              <option value="impasti">Impasti</option>
             </select>
 
             <div id="explore-subcat-container" style="display: none; flex: 1;">
               <select id="explore-subcat" onchange="renderExploreRecipes()">
-                <option value="tutti">Tutte le sottocategorie</option>
+                <option value="tutti">Sottocategorie</option>
               </select>
             </div>
           </div>
@@ -190,7 +188,7 @@
       <!-- VISTA 3: DISPENSA DINAMICA -->
       <section id="view-pantry" class="tab-content">
         <h3 class="page-title">Cosa offre la casa?</h3>
-        <p class="info">La tua dispensa si aggiorna in automatico quando cucini una ricetta o registri una spesa. <br> Gli ingredienti base (sale, acqua, olio, condimenti a piacere) sono sempre disponibili.</p>
+        <p class="info">Gli ingredienti base (sale, acqua, olio) sono sempre disponibili.</p>
 
         <!-- Selettore Modalità Dispensa (Sinistra: Scorte Attuali | Destra: Aggiungi Spesa) -->
         <div class="pantry-mode-switch">
@@ -211,13 +209,13 @@
           </div>
 
           <p id="pantry-mode-hint" style="font-size: 0.95rem; margin-top: 0; margin-bottom: 12px; background: rgba(249,235,224,0.85); padding: 8px 12px; border-radius: 12px;">
-            Inserisci solo le quantità comprate al supermercato: verranno <strong>sommate</strong> a ciò che hai già in casa.
+            Inserisci le quantità comprate al supermercato: verranno <strong>sommate</strong> a ciò che hai già in casa.
           </p>
 
           <div id="pantry-inputs"></div>
 
           <button type="button" class="btn-main" id="pantry-save-btn" onclick="savePantry()">
-            Aggiungi Spesa alla Dispensa
+            Aggiungi spesa alla dispensa
           </button>
         </div>
       </section>
@@ -225,7 +223,7 @@
       <!-- VISTA 4: NUOVA / MODIFICA RICETTA -->
       <section id="view-add" class="tab-content">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-          <h3 class="page-title" style="margin: 0; text-align: left;">Nuova Ricetta</h3>
+          <h3 class="page-title" style="margin: 0; text-align: left;">Nuova ricetta</h3>
           <button type="button" class="btn-add-ing" onclick="cancelRecipeForm()" style="margin-top: 0;">
             ✕ Annulla
           </button>
@@ -240,9 +238,9 @@
           <div class="form-group">
             <label>Chi può vedere questa ricetta?</label>
             <select id="rec-visibility">
-              <option value="friends" selected>Solo i miei amici (Consigliato)</option>
-              <option value="public">Tutti gli utenti (Pubblica)</option>
-              <option value="private">Solo io (Privata)</option>
+              <option value="friends" selected>Solo i miei amici</option>
+              <option value="public">Tutta la community</option>
+              <option value="private">Solo io</option>
             </select>
           </div>
 
@@ -251,7 +249,6 @@
             <select id="rec-macro" onchange="updateSubcatOptions()">
               <option value="dolci">Dolci</option>
               <option value="salati">Salati</option>
-              <option value="impasti">Impasti</option>
             </select>
           </div>
 
@@ -329,14 +326,14 @@
   <div id="side-drawer-overlay" class="drawer-overlay" onclick="if(event.target.id === 'side-drawer-overlay') closeSideDrawer()">
     <aside class="side-drawer">
       <div class="drawer-header">
-        <span style="font-size: 1.35rem;">Profilo & Amici</span>
-        <button type="button" class="modal-close" style="position: static; width: 32px; height: 32px;" onclick="closeSideDrawer()">✕</button>
+        <div class="drawer-profile-card drawer-profile-compact">
+          <div id="drawer-username" style="font-size: 1.25rem; margin-bottom: 2px;">Utente</div>
+          <div id="drawer-email" style="font-size: 0.85rem; opacity: 0.85;">email@esempio.it</div>
+        </div>
+        <button type="button" class="modal-close" style="position: static; width: 32px; height: 32px; flex-shrink: 0;" onclick="closeSideDrawer()">✕</button>
       </div>
 
-      <div class="drawer-profile-card">
-        <div id="drawer-username" style="font-size: 1.25rem; margin-bottom: 2px;">Utente</div>
-        <div id="drawer-email" style="font-size: 0.85rem; opacity: 0.85;">email@esempio.it</div>
-      </div>
+      <button type="button" class="drawer-btn" style="margin-bottom: 14px;" onclick="closeSideDrawer(); showFormView()">➕ Aggiungi nuova ricetta</button>
 
       <div class="drawer-accordion">
         <button type="button" class="drawer-accordion-toggle" onclick="toggleFriendsAccordion()">
@@ -367,11 +364,10 @@
         </button>
 
         <div id="profile-options-body" style="display: none; margin-top: 12px;">
-          <button type="button" class="drawer-btn" onclick="closeSideDrawer(); showFormView()">➕ Aggiungi nuova ricetta</button>
-          <button type="button" class="drawer-btn" onclick="changeUsername()">✏️ Cambia nome utente</button>
-          <button type="button" class="drawer-btn" onclick="openChangePasswordModal()">🔑 Cambia password</button>
-          <button type="button" class="drawer-btn" onclick="handleLogout()">🚪 Esci dall'account</button>
-          <button type="button" class="drawer-btn drawer-btn-danger" onclick="deleteAccount()">🗑️ Elimina account</button>
+          <button type="button" class="drawer-btn" onclick="changeUsername()">Cambia nome utente</button>
+          <button type="button" class="drawer-btn" onclick="openChangePasswordModal()">Cambia password</button>
+          <button type="button" class="drawer-btn" onclick="handleLogout()">Esci dall'account</button>
+          <button type="button" class="drawer-btn drawer-btn-danger" onclick="deleteAccount()">Elimina account</button>
         </div>
       </div>
     </aside>
@@ -379,7 +375,7 @@
 
   <!-- MODALE SCHEDA RICETTA -->
   <div id="recipe-modal" class="modal-overlay">
-    <div class="modal-content">
+    <div class="modal-content recipe-modal-content">
       <button type="button" class="modal-close" onclick="closeRecipeModal()">✕</button>
       <div id="modal-body"></div>
     </div>
