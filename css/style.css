@@ -552,13 +552,21 @@ button.btn-add-ing:active { transform: scale(0.96); background: rgba(246, 231, 2
 }
 
 /* la X resta ferma nell'angolo, scorre solo il contenuto */
-.modal-content.recipe-modal-content { padding: 0; overflow: hidden; }
+.modal-content.recipe-modal-content { padding: 0; overflow: visible; max-height: none; }
 .recipe-modal-content #modal-body {
   max-height: 85vh;
   overflow-y: auto;
   padding: 24px;
+  border-radius: 27px;
   -webkit-overflow-scrolling: touch;
 }
+/* X centrata sull'angolo in alto a destra della scheda */
+.recipe-modal-content > .modal-close {
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+.recipe-modal-content > .modal-close:active { transform: translate(50%, -50%) scale(0.9); }
 
 .modal-close {
   position: absolute;
@@ -817,6 +825,12 @@ button.btn-add-ing:active { transform: scale(0.96); background: rgba(246, 231, 2
   font-weight: 700;
   margin-top: 2px;
 }
+/* Scorte attuali: righe compatte, quantità allineate, meno accanto */
+.stock-line { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.stock-row { flex: 1; min-width: 0; margin-bottom: 0; padding: 6px 12px; }
+.stock-row .pantry-current-badge { min-width: 88px; text-align: center; margin-top: 0; flex-shrink: 0; }
+.stock-minus-slot { width: 32px; height: 32px; flex-shrink: 0; }
+
 .btn-pantry-minus {
   background: rgba(242, 133, 124, 0.18);
   color: var(--coral);

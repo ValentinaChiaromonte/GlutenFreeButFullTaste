@@ -845,15 +845,22 @@ function buildPantryUI() {
         ? `<button type="button" class="btn-pantry-minus" onclick="deductIngredientFromPantry('${ing.id}')" title="Rimuovi quantità scaduta o usata">−</button>`
         : ``;
 
+      div.className = "ingredient-row stock-row";
       div.innerHTML = `
-        <div style="flex:2; min-width:0;">
+        <div style="flex:1; min-width:0;">
           <div style="font-size:1rem;">${ing.name}</div>
         </div>
         <span class="pantry-current-badge" style="font-size:0.95rem; padding:4px 12px;">
           ${currentStock} ${ing.unit}
         </span>
-        ${deductBtnHtml}
       `;
+
+      const line = document.createElement("div");
+      line.className = "stock-line";
+      line.appendChild(div);
+      line.insertAdjacentHTML("beforeend", deductBtnHtml || `<span class="stock-minus-slot"></span>`);
+      c.appendChild(line);
+      return;
     }
 
     c.appendChild(div);
