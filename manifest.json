@@ -3,8 +3,8 @@
   "short_name": "SenzaGlutine",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#00A9A5",
-  "theme_color": "#F9EBE0",
+  "background_color": "#082a29",
+  "theme_color": "#082a29",
   "orientation": "portrait",
   "icons": [
     {

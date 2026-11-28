@@ -1,6 +1,3 @@
-// =========================================================
-// LOGICA PRINCIPALE: RICETTE, ESPLORA, DISPENSA DINAMICA, INGREDIENTI CONDIVISI, STORAGE E TIMER
-// =========================================================
 let editingRecipeId = null;
 let wakeLockSentinel = null;
 let timerInterval = null;
@@ -246,6 +243,7 @@ async function toggleSaveRecipe(recipeId) {
       });
 
     if (error) return showToast("Errore salvataggio");
+    playBurst(["⭐", "✨"]);
     showToast("Salvata nelle tue ricette!");
   }
 
@@ -421,10 +419,10 @@ function getIngredientOptionsHtml(selectedId = null) {
   const myCreatedIngredients = customIngredients.filter(i => i.createdBy === currentUser?.id);
 
   let html = `<option value="">-- Seleziona --</option>`;
-  html += `<option value="__NEW__" style="font-weight: bold; background-color: var(--c-sky-blue);">➕ + Nuovo ingrediente...</option>`;
+  html += `<option value="__NEW__" style="font-weight: bold;">➕ + Nuovo ingrediente...</option>`;
 
   if (myCreatedIngredients.length > 0) {
-    html += `<option value="__MANAGE__" style="font-weight: bold; background-color: #fca5a5;">🗑️ Elimina un ingrediente creato da me...</option>`;
+    html += `<option value="__MANAGE__" style="font-weight: bold;">🗑️ Elimina un ingrediente creato da me...</option>`;
   }
 
   const sortedIngredients = [...INGREDIENTS_DB].sort((a, b) =>
@@ -844,7 +842,7 @@ function buildPantryUI() {
       `;
     } else {
       const deductBtnHtml = currentStock > 0
-        ? `<button type="button" onclick="deductIngredientFromPantry('${ing.id}')" title="Rimuovi quantità scaduta o usata" style="background: #fca5a5; border: 1.5px solid var(--c-dark-teal); border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">−</button>`
+        ? `<button type="button" class="btn-pantry-minus" onclick="deductIngredientFromPantry('${ing.id}')" title="Rimuovi quantità scaduta o usata">−</button>`
         : ``;
 
       div.innerHTML = `
@@ -872,7 +870,7 @@ async function deductIngredientFromPantry(ingId) {
   }
 
   const inputStr = prompt(
-    `Quanto "${ing.name}" vuoi rimuovere dal totale (${currentStock} ${ing.unit} disponibili)?\nInserisci la quantità in ${ing.unit} (es. per scadenza o uso extra):`,
+    `Quanto "${ing.name}" vuoi rimuovere dal totale (${currentStock} ${ing.unit} disponibili)?\nInserisci la quantità in ${ing.unit}.`,
     String(currentStock)
   );
 
@@ -1014,6 +1012,7 @@ async function markRecipeAsCooked() {
     renderRecipes();
     renderExploreRecipes();
     renderModalContent();
+    playBurst(["🍳", "✨", "🥄"]);
     showToast("Ingredienti scalati dalla dispensa!");
   }
 }
@@ -1045,6 +1044,25 @@ function sortRecipeList(list, sortMode) {
   return copy;
 }
 
+function buildPantryMeterHtml(r) {
+  const needed = (r.ingredients || []).filter(i => !isStapleIngredient(i));
+  if (needed.length === 0) return "";
+
+  const have = needed.filter(i => (pantry[i.id] || 0) >= i.amount).length;
+  const pct = Math.round((have / needed.length) * 100);
+  const full = have === needed.length;
+  const text = full
+    ? "Hai tutto in dispensa"
+    : `Hai ${have} ingredienti su ${needed.length}`;
+
+  return `
+    <div class="pantry-meter ${full ? "is-full" : ""}">
+      <div class="pantry-meter-bar"><span style="width:${pct}%"></span></div>
+      <span class="pantry-meter-text">${text}</span>
+    </div>
+  `;
+}
+
 function createRecipeCardElement(r, showSavedBadge = false) {
   const doable = isRecipeDoable(r);
   const card = document.createElement("div");
@@ -1071,16 +1089,13 @@ function createRecipeCardElement(r, showSavedBadge = false) {
           <div class="stars">${"★".repeat(displayRating)}${"☆".repeat(5 - displayRating)}</div>
           <div class="recipe-tags">
             ${!r.isMine ? `<span class="badge badge-author">👤 ${r.authorName}</span>` : ''}
-            ${showSavedBadge && r.isSaved ? `<span class="badge" style="background:#86efac;">✓ Salvata</span>` : ''}
+            ${showSavedBadge && r.isSaved ? `<span class="badge badge-saved">✓ Salvata</span>` : ''}
             <span class="badge badge-macro">${r.macro}</span>
             ${r.subcat ? `<span class="badge badge-sub">${r.subcat}</span>` : ''}
-            ${doable ? `<span class="badge badge-doable">Fattibile</span>` : ''}
           </div>
         </div>
       </div>
-      <div style="font-size:0.8rem; margin-top:6px; font-weight:600;">
-        ${(r.ingredients || []).length} ingredienti • ${r.servings || 1} porzioni
-      </div>
+      ${buildPantryMeterHtml(r)}
     </div>
   `;
   return card;
@@ -1171,7 +1186,7 @@ function renderExploreRecipes() {
   filtered = sortRecipeList(filtered, sortMode);
 
   if (filtered.length === 0) {
-    list.innerHTML = `<p style="text-align:center; margin-top:24px; font-size:1.1rem; font-weight:700;">Nessuna ricetta trovata nella community.</p>`;
+    list.innerHTML = `<p style="text-align:center; margin-top:24px; font-size:1.1rem; font-weight:700;">Nessuna ricetta trovata nella community</p>`;
     return;
   }
 
@@ -1241,7 +1256,6 @@ function renderModalContent() {
     }
     ratingHtml = `
       <div class="rating-picker-box">
-        <span style="font-size: 0.95rem;">Il tuo voto:</span>
         <div>${starsButtons}</div>
       </div>
     `;
@@ -1252,8 +1266,8 @@ function renderModalContent() {
   const missingHtml = missingItems.length > 0 ? `
     <div class="missing-box">
       <div class="missing-box-header">
-        <span>🛒 Ti mancano in dispensa:</span>
-        <button type="button" class="btn-copy-shopping" onclick="copyShoppingListToClipboard()">📋 Copia lista</button>
+        <span>Ti mancano:</span>
+        <button type="button" class="btn-copy-shopping" onclick="copyShoppingListToClipboard()">Copia lista</button>
       </div>
       <div style="font-size: 0.95rem;">
         ${missingItems.map(m => `• ${m.name}: <strong>${m.missingAmount} ${m.unit}</strong>`).join("<br>")}
@@ -1263,7 +1277,7 @@ function renderModalContent() {
 
   const cookedBtnHtml = (r.ingredients && r.ingredients.length > 0) ? `
     <button type="button" class="btn-cooked" onclick="markRecipeAsCooked()">
-      🍳 Ho cucinato questa ricetta (Scala dispensa)
+      🍳 Ho cucinato questa ricetta (scala ingredienti dalla dispensa)
     </button>
   ` : "";
 
@@ -1426,4 +1440,30 @@ function openImageViewer(url) {
 function closeImageViewer() {
   const viewer = document.getElementById("image-viewer");
   if (viewer) viewer.classList.remove("open");
+}
+
+/* --- EFFETTO FESTA (salvataggio ricetta, "ho cucinato") --- */
+function playBurst(emojis = ["⭐"]) {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const layer = document.createElement("div");
+  layer.className = "burst-layer";
+  const total = 12;
+
+  for (let i = 0; i < total; i++) {
+    const particle = document.createElement("span");
+    particle.className = "burst-particle";
+    particle.textContent = emojis[i % emojis.length];
+
+    const angle = (Math.PI * 2 * i) / total + Math.random() * 0.5;
+    const distance = 80 + Math.random() * 90;
+    particle.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+    particle.style.setProperty("--dy", Math.sin(angle) * distance - 30 + "px");
+    particle.style.setProperty("--rot", (Math.random() * 120 - 60) + "deg");
+    particle.style.animationDelay = Math.floor(Math.random() * 80) + "ms";
+    layer.appendChild(particle);
+  }
+
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 1200);
 }
