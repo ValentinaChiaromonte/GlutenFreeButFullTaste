@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 
   <!-- Libreria ufficiale Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -80,6 +80,7 @@
           <input type="password" id="new-password-input" placeholder="••••••••">
         </div>
         <button type="button" class="btn-main" onclick="submitNewPassword()">Salva Password</button>
+        <button type="button" class="btn-add-ing" style="width: 100%; margin-top: 8px;" onclick="closeChangePasswordModal()">Annulla</button>
       </div>
     </div>
 
@@ -88,12 +89,7 @@
 
       <!-- VISTA 1: IL MIO RICETTARIO -->
       <section id="view-recipes" class="tab-content active">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-          <h3 class="page-title" style="margin: 0; text-align: left;">Il mio Ricettario</h3>
-          <button type="button" class="btn-main" onclick="showFormView()" style="width: auto; margin-top: 0; padding: 8px 16px; font-size: 0.95rem;">
-            + Aggiungi
-          </button>
-        </div>
+        <h3 class="page-title" style="margin: 0 0 14px 0;">Ricette</h3>
 
         <div class="controls-container">
           <div class="filter-toggle">
@@ -101,7 +97,7 @@
               <input type="checkbox" id="toggle-doable" onchange="renderRecipes()">
               <span class="slider"></span>
             </label>
-            <span>Solo ricette fattibili ora</span>
+            <span>In base alla mia dispensa</span>
           </div>
 
           <div style="margin-bottom: 10px;">
@@ -314,7 +310,7 @@
       <nav>
         <button id="nav-btn-recipes" class="active" onclick="switchTab('recipes', this)">
           <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
-          Ricettario
+          Ricette
         </button>
         <button id="nav-btn-explore" onclick="switchTab('explore', this)">
           <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
@@ -339,8 +335,7 @@
 
       <div class="drawer-profile-card">
         <div id="drawer-username" style="font-size: 1.25rem; margin-bottom: 2px;">Utente</div>
-        <div id="drawer-email" style="font-size: 0.85rem; margin-bottom: 10px; opacity: 0.85;">email@esempio.it</div>
-        <button type="button" class="drawer-btn" onclick="changeUsername()">✏️ Cambia Nome Utente</button>
+        <div id="drawer-email" style="font-size: 0.85rem; opacity: 0.85;">email@esempio.it</div>
       </div>
 
       <div class="drawer-accordion">
@@ -365,9 +360,19 @@
         </div>
       </div>
 
-      <div class="drawer-footer-actions">
-        <button type="button" class="drawer-btn" onclick="requestPasswordResetFromDrawer()">🔑 Cambia Password</button>
-        <button type="button" class="drawer-btn drawer-btn-danger" onclick="handleLogout()">🚪 Esci dall'Account</button>
+      <div class="drawer-accordion">
+        <button type="button" class="drawer-accordion-toggle" onclick="toggleProfileOptions()">
+          <span>⚙️ Opzioni profilo</span>
+          <span id="profile-options-arrow">▼</span>
+        </button>
+
+        <div id="profile-options-body" style="display: none; margin-top: 12px;">
+          <button type="button" class="drawer-btn" onclick="closeSideDrawer(); showFormView()">➕ Aggiungi nuova ricetta</button>
+          <button type="button" class="drawer-btn" onclick="changeUsername()">✏️ Cambia nome utente</button>
+          <button type="button" class="drawer-btn" onclick="openChangePasswordModal()">🔑 Cambia password</button>
+          <button type="button" class="drawer-btn" onclick="handleLogout()">🚪 Esci dall'account</button>
+          <button type="button" class="drawer-btn drawer-btn-danger" onclick="deleteAccount()">🗑️ Elimina account</button>
+        </div>
       </div>
     </aside>
   </div>
@@ -380,9 +385,15 @@
     </div>
   </div>
 
+  <!-- VISUALIZZATORE FOTO A SCHERMO INTERO -->
+  <div id="image-viewer" class="image-viewer" onclick="closeImageViewer()">
+    <button type="button" class="modal-close" onclick="closeImageViewer()">✕</button>
+    <img id="image-viewer-img" src="" alt="">
+  </div>
+
   <!-- Script modulari -->
   <script src="js/config.js?v=3"></script>
-  <script src="js/auth.js?v=6"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/auth.js?v=7"></script>
+  <script src="js/app.js?v=12"></script>
 </body>
 </html>

@@ -92,19 +92,16 @@ async function handleForgotPassword() {
   }
 }
 
-async function requestPasswordResetFromDrawer() {
-  const email = currentProfile?.email || currentUser?.email;
-  if (!email) return;
+function openChangePasswordModal() {
+  const modal = document.getElementById("reset-password-modal");
+  if (modal) modal.classList.add("open");
+}
 
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + window.location.pathname
-  });
-
-  if (error) {
-    showToast("Errore: " + error.message, 3000);
-  } else {
-    showToast("Email per cambiare password inviata a " + email, 3500);
-  }
+function closeChangePasswordModal() {
+  const input = document.getElementById("new-password-input");
+  if (input) input.value = "";
+  const modal = document.getElementById("reset-password-modal");
+  if (modal) modal.classList.remove("open");
 }
 
 async function submitNewPassword() {
@@ -165,6 +162,16 @@ function closeSideDrawer() {
   if (overlay) overlay.classList.remove("open");
 }
 
+function toggleProfileOptions() {
+  const body = document.getElementById("profile-options-body");
+  const arrow = document.getElementById("profile-options-arrow");
+  if (!body) return;
+
+  const isOpen = body.style.display === "block";
+  body.style.display = isOpen ? "none" : "block";
+  if (arrow) arrow.innerText = isOpen ? "▼" : "▲";
+}
+
 function toggleFriendsAccordion() {
   const body = document.getElementById("friends-accordion-body");
   const arrow = document.getElementById("friends-accordion-arrow");
@@ -206,6 +213,20 @@ async function handleLogout() {
   closeSideDrawer();
   await supabaseClient.auth.signOut();
   showToast("Disconnesso");
+}
+
+async function deleteAccount() {
+  if (!confirm("Eliminare definitivamente l'account e tutti i tuoi dati?")) return;
+  if (!confirm("Ultima conferma: l'operazione non si può annullare.")) return;
+
+  const { error } = await supabaseClient.rpc("delete_own_account");
+  if (error) {
+    return showToast("Errore eliminazione: " + error.message, 3000);
+  }
+
+  closeSideDrawer();
+  await supabaseClient.auth.signOut();
+  showToast("Account eliminato", 2500);
 }
 
 /* --- AMICI E RICHIESTE --- */

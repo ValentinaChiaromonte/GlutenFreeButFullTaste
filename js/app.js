@@ -22,6 +22,11 @@ window.onload = async () => {
   const { data: { session } } = await supabaseClient.auth.getSession();
   handleSessionChange(session);
 
+  if (window.location.hash.includes("type=recovery")) {
+    const resetModalOnLoad = document.getElementById("reset-password-modal");
+    if (resetModalOnLoad) resetModalOnLoad.classList.add("open");
+  }
+
   supabaseClient.auth.onAuthStateChange((event, session) => {
     handleSessionChange(session);
     if (event === "PASSWORD_RECOVERY") {
@@ -230,7 +235,7 @@ async function toggleSaveRecipe(recipeId) {
       .eq("recipe_id", recipeId);
 
     if (error) return showToast("Errore rimozione");
-    showToast("Rimossa dal tuo ricettario");
+    showToast("Rimossa dalle tue ricette");
   } else {
     const { error } = await supabaseClient
       .from("saved_recipes")
@@ -241,7 +246,7 @@ async function toggleSaveRecipe(recipeId) {
       });
 
     if (error) return showToast("Errore salvataggio");
-    showToast("Salvata nel tuo Ricettario!");
+    showToast("Salvata nelle tue ricette!");
   }
 
   await loadRecipesFromCloud();
@@ -1222,7 +1227,7 @@ function renderModalContent() {
   }).join("");
 
   const imageHtml = r.photo
-    ? `<img src="${r.photo}" class="modal-img">`
+    ? `<img src="${r.photo}" class="modal-img" style="cursor: zoom-in;" onclick="openImageViewer('${r.photo}')">`
     : `<div class="modal-img" style="display:flex;align-items:center;justify-content:center;font-size:3rem;">🍽️</div>`;
 
   const canRate = r.isMine || r.isSaved;
@@ -1286,7 +1291,7 @@ function renderModalContent() {
     actionsHtml = `
       <div class="modal-actions">
         <button type="button" class="btn-action ${r.isSaved ? 'btn-unsave-recipe' : 'btn-save-recipe'}" onclick="toggleSaveRecipe('${r.id}')">
-          ${r.isSaved ? '🗑️ Rimuovi dai salvati' : '⭐ Salva nel mio Ricettario'}
+          ${r.isSaved ? '🗑️ Rimuovi dai salvati' : '⭐ Salva nelle mie ricette'}
         </button>
       </div>
     `;
@@ -1407,4 +1412,18 @@ function closeRecipeModal() {
   releaseWakeLock();
   resetKitchenTimer();
   currentOpenRecipe = null;
+}
+
+/* --- VISUALIZZATORE FOTO A SCHERMO INTERO --- */
+function openImageViewer(url) {
+  const viewer = document.getElementById("image-viewer");
+  const img = document.getElementById("image-viewer-img");
+  if (!viewer || !img) return;
+  img.src = url;
+  viewer.classList.add("open");
+}
+
+function closeImageViewer() {
+  const viewer = document.getElementById("image-viewer");
+  if (viewer) viewer.classList.remove("open");
 }
