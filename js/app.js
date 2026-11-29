@@ -710,7 +710,6 @@ function setPantryMode(mode) {
 
   const restockBtn = document.getElementById("pantry-mode-restock-btn");
   const editBtn = document.getElementById("pantry-mode-edit-btn");
-  const hintEl = document.getElementById("pantry-mode-hint");
   const saveBtn = document.getElementById("pantry-save-btn");
 
   if (restockBtn && editBtn) {
@@ -718,18 +717,12 @@ function setPantryMode(mode) {
     editBtn.classList.toggle("active", mode === "edit");
   }
 
-  if (mode === "restock") {
-    if (hintEl) {
-      hintEl.innerHTML = `Inserisci solo le quantità comprate al supermercato: verranno <strong>sommate</strong> a ciò che hai già in casa.`;
-    }
+  if (mode === "add") {
     if (saveBtn) {
       saveBtn.style.display = "block";
       saveBtn.innerText = "Aggiungi Spesa alla Dispensa";
     }
   } else {
-    if (hintEl) {
-      hintEl.innerHTML = `Quantità disponibili in casa. Si aggiornano con una <strong>spesa</strong>, cliccando <strong>"Ho cucinato questa ricetta"</strong> o usando <strong>−</strong> per scadenza/consumo extra.`;
-    }
     if (saveBtn) {
       saveBtn.style.display = "none";
     }
@@ -1128,7 +1121,7 @@ function renderRecipes() {
   filtered = sortRecipeList(filtered, sortMode);
 
   if (filtered.length === 0) {
-    list.innerHTML = `<p style="text-align:center; margin-top:24px; font-size:1.1rem; font-weight:700;">Nessuna ricetta trovata. Scopri nuove idee nella scheda Esplora!</p>`;
+    list.innerHTML = `<p style="text-align:center; margin-top:24px; font-size:1.1rem; font-weight:700;">Nessuna ricetta trovata. <br> Scopri nuove idee in Esplora</p>`;
     return;
   }
 

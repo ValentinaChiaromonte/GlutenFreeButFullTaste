@@ -126,7 +126,6 @@
               <option value="tutti">Categorie</option>
               <option value="dolci">Dolci</option>
               <option value="salati">Salati</option>
-              <option value="impasti">Impasti</option>
             </select>
 
             <div id="filter-subcat-container" style="display: none; flex: 1;">
@@ -178,7 +177,6 @@
               <option value="tutti">Categorie</option>
               <option value="dolci">Dolci</option>
               <option value="salati">Salati</option>
-              <option value="impasti">Impasti</option>
             </select>
 
             <div id="explore-subcat-container" style="display: none; flex: 1;">
@@ -195,7 +193,7 @@
       <!-- VISTA 3: DISPENSA DINAMICA -->
       <section id="view-pantry" class="tab-content">
         <h3 class="page-title">Cosa offre la casa?</h3>
-        <p class="info">La tua dispensa si aggiorna in automatico quando cucini una ricetta o registri una spesa. <br> Gli ingredienti base (sale, acqua, olio, condimenti a piacere) sono sempre disponibili.</p>
+        <p class="info"> Gli ingredienti base (sale, acqua, olio, condimenti a piacere) sono sempre disponibili.</p>
 
         <!-- Selettore Modalità Dispensa (Sinistra: Scorte Attuali | Destra: Aggiungi Spesa) -->
         <div class="pantry-mode-switch">
@@ -215,14 +213,10 @@
             </button>
           </div>
 
-          <p id="pantry-mode-hint" style="font-size: 0.95rem; margin-top: 0; margin-bottom: 12px; background: rgba(249,235,224,0.85); padding: 8px 12px; border-radius: 12px;">
-            Inserisci le quantità comprate al supermercato: verranno <strong>sommate</strong> a ciò che hai già in casa.
-          </p>
-
           <div id="pantry-inputs"></div>
 
           <button type="button" class="btn-main" id="pantry-save-btn" onclick="savePantry()">
-            Aggiungi Spesa alla Dispensa
+            Aggiungi spesa alla dispensa
           </button>
         </div>
       </section>
@@ -230,7 +224,7 @@
       <!-- VISTA 4: NUOVA / MODIFICA RICETTA -->
       <section id="view-add" class="tab-content">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-          <h3 class="page-title" style="margin: 0; text-align: left;">Nuova Ricetta</h3>
+          <h3 class="page-title" style="margin: 0; text-align: left;">Nuova ricetta</h3>
           <button type="button" class="btn-add-ing" onclick="cancelRecipeForm()" style="margin-top: 0;">
             ✕ Annulla
           </button>
@@ -245,9 +239,9 @@
           <div class="form-group">
             <label>Chi può vedere questa ricetta?</label>
             <select id="rec-visibility">
-              <option value="friends" selected>Solo i miei amici (Consigliato)</option>
-              <option value="public">Tutti gli utenti (Pubblica)</option>
-              <option value="private">Solo io (Privata)</option>
+              <option value="friends" selected>Solo i miei amici</option>
+              <option value="public">Tutti gli utenti</option>
+              <option value="private">Solo io</option>
             </select>
           </div>
 
@@ -256,7 +250,6 @@
             <select id="rec-macro" onchange="updateSubcatOptions()">
               <option value="dolci">Dolci</option>
               <option value="salati">Salati</option>
-              <option value="impasti">Impasti</option>
             </select>
           </div>
 
@@ -406,6 +399,6 @@
   <!-- Script modulari -->
   <script src="js/config.js?v=3"></script>
   <script src="js/auth.js?v=7"></script>
-  <script src="js/app.js?v=16"></script>
+  <script src="js/app.js?v=17"></script>
 </body>
 </html>
