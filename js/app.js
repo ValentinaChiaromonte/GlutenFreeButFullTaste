@@ -400,7 +400,7 @@ function updateFilterSubcatOptions(prefix = "filter") {
   if (!macroEl || !subContainer || !subSelect) return;
 
   const macro = macroEl.value;
-  subSelect.innerHTML = `<option value="tutti">Tutte le sottocategorie</option>`;
+  subSelect.innerHTML = `<option value="tutti">Sottocategorie</option>`;
 
   if (macro === "dolci" || macro === "salati") {
     (SUBCATS[macro] || []).forEach(s => {
