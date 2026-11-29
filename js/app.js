@@ -1051,25 +1051,6 @@ function sortRecipeList(list, sortMode) {
   return copy;
 }
 
-function buildPantryMeterHtml(r) {
-  const needed = (r.ingredients || []).filter(i => !isStapleIngredient(i));
-  if (needed.length === 0) return "";
-
-  const have = needed.filter(i => (pantry[i.id] || 0) >= i.amount).length;
-  const pct = Math.round((have / needed.length) * 100);
-  const full = have === needed.length;
-  const text = full
-    ? "Hai tutto in dispensa"
-    : `Hai ${have} ingredienti su ${needed.length}`;
-
-  return `
-    <div class="pantry-meter ${full ? "is-full" : ""}">
-      <div class="pantry-meter-bar"><span style="width:${pct}%"></span></div>
-      <span class="pantry-meter-text">${text}</span>
-    </div>
-  `;
-}
-
 function createRecipeCardElement(r, showSavedBadge = false) {
   const doable = isRecipeDoable(r);
   const card = document.createElement("div");
@@ -1102,7 +1083,7 @@ function createRecipeCardElement(r, showSavedBadge = false) {
           </div>
         </div>
       </div>
-      ${buildPantryMeterHtml(r)}
+      <div class="recipe-doable-slot">${doable ? `<span class="badge badge-doable">Fattibile</span>` : ''}</div>
     </div>
   `;
   return card;
@@ -1226,6 +1207,9 @@ function openRecipeModal(recipeId) {
 
   const modal = document.getElementById("recipe-modal");
   if (modal) modal.classList.add("open");
+
+  const modalBody = document.getElementById("modal-body");
+  if (modalBody) modalBody.scrollTop = 0;
 }
 
 function renderModalContent() {
