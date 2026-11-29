@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=18">
 
   <!-- Libreria ufficiale Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -101,8 +101,9 @@
             </label>
           </div>
 
-          <div style="margin-bottom: 10px;">
+          <div class="search-field" style="margin-bottom: 10px;">
             <input type="text" id="search-keyword" oninput="renderRecipes()" placeholder="Cerca per titolo, autore o ingrediente...">
+            <button type="button" class="search-clear" aria-label="Cancella ricerca" onclick="clearSearchField('search-keyword')">✕</button>
           </div>
 
           <div style="display: flex; gap: 8px; margin-bottom: 10px;">
@@ -152,8 +153,9 @@
             </label>
           </div>
 
-          <div style="margin-bottom: 10px;">
+          <div class="search-field" style="margin-bottom: 10px;">
             <input type="text" id="explore-keyword" oninput="renderExploreRecipes()" placeholder="Cerca titolo, autore o ingrediente...">
+            <button type="button" class="search-clear" aria-label="Cancella ricerca" onclick="clearSearchField('explore-keyword')">✕</button>
           </div>
 
           <div style="display: flex; gap: 8px; margin-bottom: 10px;">
@@ -266,7 +268,15 @@
           <div style="display: flex; gap: 10px;">
             <div class="form-group" style="flex: 1;">
               <label>Porzioni</label>
-              <input type="number" id="rec-servings" value="1" min="1" max="50">
+              <select id="rec-servings">
+                <option value="0.5">0.5</option>
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
             </div>
 
             <div class="form-group" style="flex: 1;">
@@ -396,6 +406,6 @@
   <!-- Script modulari -->
   <script src="js/config.js?v=3"></script>
   <script src="js/auth.js?v=7"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="js/app.js?v=16"></script>
 </body>
 </html>

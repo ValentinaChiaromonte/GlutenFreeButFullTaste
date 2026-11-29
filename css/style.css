@@ -283,6 +283,29 @@ option { background: var(--surface); color: var(--cream); }
 }
 .ingredient-row button { color: var(--cream); }
 
+/* campo di ricerca con X per cancellare */
+.search-field { position: relative; }
+.search-field input { padding-right: 46px; }
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(246, 231, 214, 0.14);
+  color: var(--cream);
+  font-size: 1.15rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-clear:active { background: rgba(246, 231, 214, 0.28); }
+.search-field input:placeholder-shown + .search-clear { display: none; }
+
 /* ---------- Pulsanti ---------- */
 button.btn-main {
   background: var(--cream);
@@ -555,9 +578,10 @@ button.btn-add-ing:active { transform: scale(0.96); background: rgba(246, 231, 2
   color: var(--ink);
   border: none;
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  font-size: 1.05rem;
+  width: 40px;
+  height: 40px;
+  font-size: 1.6rem;
+  line-height: 1;
   font-weight: 800;
   display: flex;
   align-items: center;

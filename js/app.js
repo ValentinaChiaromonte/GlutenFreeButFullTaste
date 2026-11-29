@@ -568,7 +568,7 @@ function resetAddForm() {
   document.getElementById("rec-procedure").value = "";
   document.getElementById("rec-photo").value = "";
   document.getElementById("rec-rating").value = "5";
-  document.getElementById("rec-servings").value = "1";
+  setRecipeServings(1);
   const timerInput = document.getElementById("rec-timer-min");
   if (timerInput) timerInput.value = "";
   document.getElementById("recipe-ingredients-form").innerHTML = "";
@@ -667,7 +667,7 @@ function editRecipe(recipeId) {
 
   if (r.subcat) document.getElementById("rec-subcat").value = r.subcat;
   document.getElementById("rec-rating").value = r.rating;
-  document.getElementById("rec-servings").value = r.servings || 1;
+  setRecipeServings(r.servings || 1);
   document.getElementById("rec-timer-min").value = r.timerMinutes || "";
   document.getElementById("rec-procedure").value = r.procedure || "";
 
@@ -1193,6 +1193,30 @@ function releaseWakeLock() {
     wakeLockSentinel.release();
     wakeLockSentinel = null;
   }
+}
+
+function setRecipeServings(value) {
+  const select = document.getElementById("rec-servings");
+  if (!select) return;
+
+  // rimuove eventuali valori "extra" aggiunti per ricette con porzioni fuori elenco
+  select.querySelectorAll("option[data-extra]").forEach(o => o.remove());
+
+  const str = String(value);
+  if (![...select.options].some(o => o.value === str)) {
+    const extra = new Option(str, str);
+    extra.setAttribute("data-extra", "1");
+    select.add(extra);
+  }
+  select.value = str;
+}
+
+function clearSearchField(inputId) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  input.value = "";
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.focus();
 }
 
 function openRecipeModal(recipeId) {
